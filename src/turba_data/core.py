@@ -23,9 +23,14 @@ def load_dataset(dataset: str):
 
     for item in registry["datasets"]:
         if dataset == item["id"]:
+            if item.get("format") == "combined":
+                return pd.concat([load_dataset(name) for name in item["components"]], ignore_index=True, sort=False)
             resource = files("turba_data").joinpath(item["file"])
             with as_file(resource) as local_path:
-                return pd.read_parquet(Path(local_path))
+                frame = pd.read_parquet(Path(local_path))
+            if item.get("source"):
+                frame["source"] = item["source"]
+            return frame
 
     available = ", ".join(list_datasets())
     raise ValueError(f"Unknown dataset: {dataset}. Available datasets: {available}")

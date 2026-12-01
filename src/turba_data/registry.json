@@ -12,7 +12,32 @@
         "regions": 10,
         "provinces": 66,
         "communes": 1149
+      },
+      "source": "esa_worldcereal"
+    },
+    {
+      "id": "agricultural_parcels_morocco_medium",
+      "file": "datasets/agricultural_parcels_morocco_medium.parquet",
+      "format": "parquet",
+      "source": "morocco_agricultural_parcels_gt",
+      "description": "Fertimap medium-yield recommendations for mapped Moroccan agricultural parcel locations.",
+      "stats": {
+        "rows": 2970,
+        "columns": 37,
+        "unique_sites": 1538,
+        "regions": 6,
+        "provinces": 19,
+        "communes": 110
       }
+    },
+    {
+      "id": "turba_morocco_all_crops_medium",
+      "format": "combined",
+      "components": [
+        "esa_worldcereal_morocco_cereals_medium",
+        "agricultural_parcels_morocco_medium"
+      ],
+      "description": "Combined source datasets with source provenance; duplicates across sources retained."
     }
   ]
 }

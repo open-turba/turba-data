@@ -1,0 +1,7 @@
+turba-client>=0.1.0
+pandas
+geopandas
+fiona
+pyarrow
+requests
+tqdm
